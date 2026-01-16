@@ -1,30 +1,19 @@
 package com.example;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
 import com.example.R;
 
 import java.text.DecimalFormat;
 
-public class CryptoDetailActivity extends AppCompatActivity implements SensorEventListener {
+public class CryptoDetailActivity extends AppCompatActivity { // PASUL 1: Am eliminat "implements SensorEventListener"
     private TextView tvName, tvSymbol, tvPrice, tvChange, tvHigh, tvLow;
     private TextView tvMarketCap, tvVolume, tvSupply, tvAth, tvAtl;
     private ImageView ivIcon;
     private Crypto crypto;
-
-    private SensorManager sensorManager;
-    private Sensor accelerometer;
-    private long lastUpdate = 0;
-    private float lastX, lastY, lastZ;
-    private static final int SHAKE_THRESHOLD = 800;
 
     private DecimalFormat priceFormat = new DecimalFormat("#,##0.00");
     private DecimalFormat largeFormat = new DecimalFormat("#,###");
@@ -42,7 +31,7 @@ public class CryptoDetailActivity extends AppCompatActivity implements SensorEve
 
         initViews();
         displayCryptoDetails();
-        setupSensor();
+        // PASUL 3: Am eliminat apelul setupSensor();
     }
 
     private void initViews() {
@@ -88,68 +77,6 @@ public class CryptoDetailActivity extends AppCompatActivity implements SensorEve
                 .into(ivIcon);
     }
 
-    private void setupSensor() {
-        sensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
-        if (sensorManager != null) {
-            accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-            if (accelerometer != null) {
-                sensorManager.registerListener(this, accelerometer,
-                        SensorManager.SENSOR_DELAY_NORMAL);
-            }
-        }
-    }
-
-    @Override
-    public void onSensorChanged(SensorEvent event) {
-        if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
-            long curTime = System.currentTimeMillis();
-
-            if ((curTime - lastUpdate) > 100) {
-                long diffTime = (curTime - lastUpdate);
-                lastUpdate = curTime;
-
-                float x = event.values[0];
-                float y = event.values[1];
-                float z = event.values[2];
-
-                float speed = Math.abs(x + y + z - lastX - lastY - lastZ) / diffTime * 10000;
-
-                if (speed > SHAKE_THRESHOLD) {
-                    refreshData();
-                }
-
-                lastX = x;
-                lastY = y;
-                lastZ = z;
-            }
-        }
-    }
-
-    @Override
-    public void onAccuracyChanged(Sensor sensor, int accuracy) {
-        // Not needed
-    }
-
-    private void refreshData() {
-        Toast.makeText(this, "Refreshing " + crypto.getName() + " data...",
-                Toast.LENGTH_SHORT).show();
-        // Here you would normally refresh the data from API
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (accelerometer != null) {
-            sensorManager.registerListener(this, accelerometer,
-                    SensorManager.SENSOR_DELAY_NORMAL);
-        }
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        if (sensorManager != null) {
-            sensorManager.unregisterListener(this);
-        }
-    }
+    // PASUL 4 & 5: Am eliminat complet metodele setupSensor(), onSensorChanged(),
+    // onAccuracyChanged(), refreshData(), onResume() și onPause().
 }
