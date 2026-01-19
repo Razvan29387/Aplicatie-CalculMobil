@@ -144,7 +144,7 @@ public class MainActivity extends AppCompatActivity {
         autoRefreshThread = new Thread(() -> {
             while (isRunning) {
                 try {
-                    Thread.sleep(60000);
+                    Thread.sleep(6000);
 
                     if (isRunning) {
                         mainHandler.post(() -> {
